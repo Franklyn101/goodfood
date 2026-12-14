@@ -27,8 +27,7 @@ export default function Home() {
       {/* HERO */}
       <section className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="enter text-sm font-semibold uppercase tracking-[0.2em] text-gold">South South Nigerian foodstuff</p>
-          <h1 className="enter enter-2 mt-5 text-[clamp(2.75rem,6.5vw,5.75rem)] font-medium leading-[0.95]">
+          <h1 className="enter text-[clamp(2.75rem,6.5vw,5.75rem)] font-medium leading-[0.95]">
             The South South market, <span className="italic text-gold">delivered to your door.</span>
           </h1>
           <p className="enter enter-3 mt-6 max-w-xl text-lg text-muted">
