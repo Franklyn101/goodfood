@@ -14,7 +14,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
       <p className="mt-4 max-w-2xl text-muted">
         Filter by where it ships, the region it comes from, or what you are cooking. Prices are per pack, before delivery.
       </p>
-      <ShopFilters key={JSON.stringify(params)} initialCategory={params.category} initialRegion={params.region} initialMarket={params.market} />
+      <ShopFilters key={JSON.stringify(params)} initialCategory={params.category} initialRegion={params.region} initialMarket={params.market} initialRaw={params.raw === "1"} />
     </div>
   );
 }

@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Package, ShoppingBag, Truck, Plane, MapPin } from "lucide-react";
+import { ArrowRight, Package, ShoppingBag, Truck, Plane, MapPin } from "lucide-react";
 import { products } from "@/lib/products";
-import { siteConfig, whatsappLink, formatNaira } from "@/lib/config";
+import { siteConfig, formatNaira } from "@/lib/config";
 import ProductCard from "@/components/ProductCard";
 import ProductImage from "@/components/ProductImage";
+import RequestForm from "@/components/RequestForm";
+import Image from "next/image";
 
 const kits = products.filter((p) => p.category === "Soup kits");
 const cheapestKit = Math.min(...kits.map((k) => k.price));
-const heroKit = kits[0];
+const rawItems = products.filter((p) => p.raw);
+const heroPhotos = ["palm-oil", "unripe-plantain", "smoked-catfish", "urhobo-starch"]
+  .map((slug) => products.find((p) => p.slug === slug))
+  .filter((p): p is (typeof products)[number] => !!p && !!p.image);
 
 const regions = [
   { name: "Calabar & Akwa Ibom", dishes: "Afang, edikang ikong, atama, periwinkle" },
@@ -20,40 +25,61 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.15fr_1fr]">
+      <section className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="enter text-sm font-semibold uppercase tracking-[0.2em] text-palm">South South Nigerian foodstuff</p>
           <h1 className="enter enter-2 mt-5 text-[clamp(2.75rem,6.5vw,5.75rem)] font-medium leading-[0.95]">
-            Banga, afang and black soup, sent from home to <span className="italic text-leaf">wherever you are.</span>
+            The South South market, <span className="italic text-leaf">delivered to your door.</span>
           </h1>
           <p className="enter enter-3 mt-6 max-w-xl text-lg text-muted">
-            We buy from the markets in Calabar, Warri, Benin and Yenagoa, clean and seal everything, and ship it to Lagos, Abuja, the UK, US and Canada. Soup kits from {formatNaira(cheapestKit)}.
+            Garri, plantain, palm oil, crayfish, snails and ready-to-cook soup kits, bought in Calabar, Warri, Benin and Yenagoa and sent to Lagos, Abuja, the UK, US and Canada. Soup kits from {formatNaira(cheapestKit)}.
           </p>
           <div className="enter enter-4 mt-9 flex flex-wrap gap-3">
-            <Link href="/shop?category=Soup%20kits" className="btn btn-primary">
-              Shop soup kits <ArrowRight size={18} aria-hidden />
+            <Link href="/shop?raw=1" className="btn btn-primary">
+              Shop raw foodstuff <ArrowRight size={18} aria-hidden />
             </Link>
-            <a href={whatsappLink("Hello GoodFood, I'd like to order.")} target="_blank" rel="noreferrer" className="btn btn-ghost">
-              <MessageCircle size={18} aria-hidden /> Order on WhatsApp
-            </a>
+            <Link href="/shop?category=Soup%20kits" className="btn btn-ghost">Shop soup kits</Link>
           </div>
         </div>
 
-        {/* HERO PHOTO SLOT: replace with /public/images/hero.jpg (market stall or an open soup kit) */}
-        <Link href={`/product/${heroKit.slug}`} className="enter enter-3 lift relative block aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-[5/6]">
-          <div className="zoom-frame absolute inset-0"><div className="absolute inset-0"><ProductImage product={heroKit} sizes="(min-width: 1024px) 45vw, 100vw" priority /></div></div>
-          <div className="absolute inset-x-4 top-4 flex items-center justify-between rounded-2xl bg-paper/95 p-4 backdrop-blur">
-            <div>
-              <p className="font-semibold">{heroKit.name}</p>
-              <p className="text-sm text-muted">{heroKit.size}</p>
-            </div>
-            <p className="text-lg font-bold">{formatNaira(heroKit.price)}</p>
+        <div className="enter enter-3 grid aspect-square grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+          {heroPhotos.map((p, i) => (
+            <Link
+              key={p.slug}
+              href={`/product/${p.slug}`}
+              aria-label={p.name}
+              className={`lift zoom-frame relative block overflow-hidden rounded-[1.5rem] ${i === 0 ? "rounded-tl-[2.5rem]" : ""} ${i === 3 ? "rounded-br-[2.5rem]" : ""}`}
+            >
+              <Image src={p.image!} alt={p.name} fill sizes="(min-width: 1024px) 22vw, 50vw" priority={i < 2} className="object-cover" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* RAW FOODSTUFF */}
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">
+              Raw from the market, <span className="italic text-palm">cleaned and packed.</span>
+            </h2>
+            <Link href="/shop?raw=1" className="draw inline-flex items-center gap-2 font-semibold">
+              See all {rawItems.length} items <ArrowRight size={18} aria-hidden />
+            </Link>
           </div>
-        </Link>
+          <p className="mt-5 max-w-2xl text-muted">
+            Kpokpo garri, plantain, palm oil, crayfish, smoked fish, snails and periwinkle. Fresh and frozen items go out in ice boxes within Nigeria; dry goods ship abroad too.
+          </p>
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {rawItems.slice(0, 8).map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* SOUP KITS */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">
@@ -75,7 +101,7 @@ export default function Home() {
       </section>
 
       {/* REGIONS — type moment */}
-      <section className="py-20 sm:py-28">
+      <section className="bg-paper py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Four kitchens of the South South</h2>
           <ul className="mt-12 border-t border-ink/15">
@@ -119,6 +145,23 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* REQUEST AN ITEM */}
+      <section className="py-20 sm:py-28" id="request">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">
+              Can&apos;t find it? <span className="italic text-palm">Tell us what you need.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-muted">
+              Fresh bitter leaf, a particular fish, a special spice for a family recipe. If it is sold in a South South market, our buyers can find it. Send your request and we reply with a price.
+            </p>
+          </div>
+          <div className="rounded-[2rem] bg-paper p-6 sm:p-10">
+            <RequestForm compact />
+          </div>
         </div>
       </section>
 

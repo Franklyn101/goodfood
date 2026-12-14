@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { siteConfig, whatsappLink } from "@/lib/config";
+import { products } from "@/lib/products";
+
+const credits = Array.from(new Set(products.map((p) => p.credit).filter(Boolean)));
 
 export default function Footer() {
   return (
@@ -14,8 +17,9 @@ export default function Footer() {
             <p className="font-semibold">Shop</p>
             <ul className="mt-3 space-y-2.5 text-cream/75">
               <li><Link className="draw" href="/shop?category=Soup%20kits">Soup kits</Link></li>
+              <li><Link className="draw" href="/shop?raw=1">Raw foodstuff</Link></li>
               <li><Link className="draw" href="/shop?market=diaspora">Ships abroad</Link></li>
-              <li><Link className="draw" href="/shop?market=nigeria">Nigeria only</Link></li>
+              <li><Link className="draw" href="/request">Request an item</Link></li>
             </ul>
           </div>
           <div>
@@ -35,7 +39,10 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <p className="mt-12 text-xs text-cream/50">© {new Date().getFullYear()} GoodFood · {siteConfig.domain}</p>
+        <p className="mt-12 text-xs text-cream/50">
+          © {new Date().getFullYear()} GoodFood · {siteConfig.domain}
+          {credits.length > 0 && <> · Photos: {credits.join(", ")}</>}
+        </p>
       </div>
     </footer>
   );

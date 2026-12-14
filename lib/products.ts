@@ -19,6 +19,10 @@ export type Product = {
   // Optional photo in /public/images, e.g. "/images/banga-soup-kit.jpg". Without one, a styled type tile shows.
   image?: string;
   featured?: boolean;
+  // Raw foodstuff shown in the "Raw from the market" section
+  raw?: boolean;
+  // Credit for stand-in stock photos (shown once in the footer)
+  credit?: string;
   contents?: string[];
 };
 
@@ -128,6 +132,7 @@ export const products: Product[] = [
   },
   {
     slug: "ogbono",
+    raw: true,
     name: "Ground Ogbono",
     region: "Edo",
     category: "Leaves & spices",
@@ -139,6 +144,9 @@ export const products: Product[] = [
   },
   {
     slug: "ground-crayfish",
+    raw: true,
+    image: "https://images.unsplash.com/photo-1674066625481-8cffd7cf5aac?auto=format&fit=crop&w=1200&q=70",
+    credit: "Anthony Camp / Unsplash",
     name: "Ground Crayfish",
     region: "Rivers & Bayelsa",
     category: "Seafood",
@@ -153,6 +161,7 @@ export const products: Product[] = [
   // ---------- Swallow & staples ----------
   {
     slug: "kpokpo-garri",
+    raw: true,
     name: "Kpokpo Garri",
     region: "Rivers & Bayelsa",
     category: "Swallow & staples",
@@ -165,6 +174,9 @@ export const products: Product[] = [
   },
   {
     slug: "urhobo-starch",
+    raw: true,
+    image: "https://cdn.pixabay.com/photo/2019/12/09/14/31/cassava-4683608_1280.jpg",
+    credit: "TOMCHIPONGE / Pixabay",
     name: "Urhobo Starch",
     region: "Delta",
     category: "Swallow & staples",
@@ -176,6 +188,9 @@ export const products: Product[] = [
   },
   {
     slug: "palm-oil",
+    raw: true,
+    image: "https://images.unsplash.com/photo-1552710218-bd32b0c98626?auto=format&fit=crop&w=1200&q=70",
+    credit: "Eva Blue / Unsplash",
     name: "Red Palm Oil",
     region: "All regions",
     category: "Swallow & staples",
@@ -212,7 +227,22 @@ export const products: Product[] = [
 
   // ---------- Nigeria only ----------
   {
+    slug: "unripe-plantain",
+    name: "Unripe Plantain",
+    image: "https://images.unsplash.com/photo-1742048940204-e1abe2c6d8bf?auto=format&fit=crop&w=1200&q=70",
+    credit: "Jacky Watt / Unsplash",
+    raw: true,
+    region: "Delta",
+    category: "Frozen & fresh",
+    availability: "nigeria",
+    price: 8000,
+    size: "Medium bunch",
+    short: "Firm green plantain for boiling, porridge and chips. Nigeria only.",
+    description: "Big, firm unripe plantain from Delta farms, cut fresh before dispatch and sent by overnight cargo within Nigeria.",
+  },
+  {
     slug: "frozen-periwinkle",
+    raw: true,
     name: "Frozen Periwinkle (Shelled)",
     region: "Calabar & Akwa Ibom",
     category: "Frozen & fresh",
@@ -225,6 +255,9 @@ export const products: Product[] = [
   },
   {
     slug: "smoked-catfish",
+    raw: true,
+    image: "https://pd.w.org/2026/06/5876a26f7a447c729.31353203.jpeg",
+    credit: "Manjil Aryal / WordPress Photos (CC0)",
     name: "Smoked Catfish",
     region: "Rivers & Bayelsa",
     category: "Seafood",
@@ -247,6 +280,7 @@ export const products: Product[] = [
   },
   {
     slug: "giant-snails",
+    raw: true,
     name: "Giant Snails (Cleaned)",
     region: "Edo",
     category: "Frozen & fresh",

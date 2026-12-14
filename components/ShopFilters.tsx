@@ -20,8 +20,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-export default function ShopFilters({ initialCategory, initialRegion, initialMarket }: { initialCategory?: string; initialRegion?: string; initialMarket?: string }) {
-  const [category, setCategory] = useState<string>(initialCategory ?? "all");
+export default function ShopFilters({ initialCategory, initialRegion, initialMarket, initialRaw }: { initialCategory?: string; initialRegion?: string; initialMarket?: string; initialRaw?: boolean }) {
+  const [category, setCategory] = useState<string>(initialRaw ? "raw" : initialCategory ?? "all");
   const [region, setRegion] = useState<string>(initialRegion ?? "all");
   const [market, setMarket] = useState<Market>((initialMarket as Market) ?? "all");
 
@@ -29,7 +29,7 @@ export default function ShopFilters({ initialCategory, initialRegion, initialMar
     () =>
       products.filter(
         (p) =>
-          (category === "all" || p.category === category) &&
+          (category === "all" || (category === "raw" ? !!p.raw : p.category === category)) &&
           (region === "all" || p.region === region) &&
           // "diaspora" means it can go abroad; "nigeria" shows everything deliverable in Nigeria (all products)
           (market === "all" || market === "nigeria" || p.availability === "diaspora")
@@ -56,6 +56,7 @@ export default function ShopFilters({ initialCategory, initialRegion, initialMar
         <div className="flex flex-wrap items-center gap-2">
           <span className="w-24 text-sm font-semibold">Type</span>
           <Chip active={category === "all"} onClick={() => setCategory("all")}>All</Chip>
+          <Chip active={category === "raw"} onClick={() => setCategory("raw")}>Raw foodstuff</Chip>
           {categories.map((c) => (
             <Chip key={c} active={category === c} onClick={() => setCategory(c)}>{c}</Chip>
           ))}

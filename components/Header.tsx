@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/config";
 const links = [
   { href: "/shop", label: "Shop all" },
   { href: "/shop?category=Soup%20kits", label: "Soup kits" },
+  { href: "/request", label: "Request an item" },
   { href: "/delivery", label: "Delivery" },
   { href: "/about", label: "About" },
 ];
