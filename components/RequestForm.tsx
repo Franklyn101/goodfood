@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MessageCircle } from "lucide-react";
+import { PiEnvelopeSimpleBold } from "react-icons/pi";
+import { FaWhatsapp } from "react-icons/fa6";
 import { siteConfig, whatsappLink } from "@/lib/config";
 
 const destinations = ["Lagos", "Abuja", "Port Harcourt", "Other Nigerian city", "United Kingdom", "United States", "Canada", "Somewhere else"];
@@ -76,10 +77,10 @@ export default function RequestForm({ compact = false }: { compact?: boolean }) 
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <button type="submit" className="btn btn-primary sm:flex-1">
-          <MessageCircle size={18} aria-hidden /> Send on WhatsApp
+          <FaWhatsapp size={18} aria-hidden /> Send on WhatsApp
         </button>
         <button type="button" onClick={() => send("email")} className="btn btn-ghost sm:flex-1">
-          <Mail size={18} aria-hidden /> Send by email
+          <PiEnvelopeSimpleBold size={18} aria-hidden /> Send by email
         </button>
       </div>
       <p className="text-sm text-muted">Your request opens in WhatsApp or your email app, ready to send. We reply with a price, usually the same day.</p>

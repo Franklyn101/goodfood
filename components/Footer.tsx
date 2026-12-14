@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { siteConfig, whatsappLink } from "@/lib/config";
 import { products } from "@/lib/products";
+import { FaWhatsapp, FaInstagram, FaTiktok } from "react-icons/fa6";
+import { PiEnvelopeSimpleBold } from "react-icons/pi";
 
 const credits = Array.from(new Set(products.map((p) => p.credit).filter(Boolean)));
 
@@ -32,10 +34,10 @@ export default function Footer() {
           <div>
             <p className="font-semibold">Talk to us</p>
             <ul className="mt-3 space-y-2.5 text-cream/75">
-              <li><a className="draw" href={whatsappLink("Hello GoodFood!")} target="_blank" rel="noreferrer">WhatsApp</a></li>
-              <li><a className="draw" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-              <li><a className="draw" href={`https://instagram.com/${siteConfig.instagram}`} target="_blank" rel="noreferrer">Instagram</a></li>
-              <li><a className="draw" href={`https://tiktok.com/@${siteConfig.tiktok}`} target="_blank" rel="noreferrer">TikTok</a></li>
+              <li><a className="draw inline-flex items-center gap-2" href={whatsappLink("Hello GoodFood!")} target="_blank" rel="noreferrer"><FaWhatsapp size={18} aria-hidden /> WhatsApp</a></li>
+              <li><a className="draw inline-flex items-center gap-2" href={`mailto:${siteConfig.email}`}><PiEnvelopeSimpleBold size={18} aria-hidden /> {siteConfig.email}</a></li>
+              <li><a className="draw inline-flex items-center gap-2" href={`https://instagram.com/${siteConfig.instagram}`} target="_blank" rel="noreferrer"><FaInstagram size={18} aria-hidden /> Instagram</a></li>
+              <li><a className="draw inline-flex items-center gap-2" href={`https://tiktok.com/@${siteConfig.tiktok}`} target="_blank" rel="noreferrer"><FaTiktok size={16} aria-hidden /> TikTok</a></li>
             </ul>
           </div>
         </div>

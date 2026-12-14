@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plane, MapPin } from "lucide-react";
+import { PiAirplaneTiltBold, PiMapPinBold } from "react-icons/pi";
 import { Product } from "@/lib/products";
 import { formatNaira } from "@/lib/config";
 import AddToCartButton from "./AddToCartButton";
@@ -14,7 +14,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <p className="flex items-center gap-1.5 text-xs font-medium text-muted">
-          {abroad ? <Plane size={14} aria-hidden /> : <MapPin size={14} aria-hidden />}
+          {abroad ? <PiAirplaneTiltBold size={14} aria-hidden /> : <PiMapPinBold size={14} aria-hidden />}
           {abroad ? "Ships abroad and in Nigeria" : "Nigeria delivery only"}
         </p>
         <h3 className="mt-1.5 text-lg font-semibold leading-snug">

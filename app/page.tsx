@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Package, ShoppingBag, Truck, Plane, MapPin } from "lucide-react";
+import { PiAirplaneTiltDuotone, PiArrowRightBold, PiMapPinDuotone, PiPackageDuotone, PiShoppingBagDuotone, PiTruckDuotone } from "react-icons/pi";
 import { products } from "@/lib/products";
 import { siteConfig, formatNaira } from "@/lib/config";
 import ProductCard from "@/components/ProductCard";
@@ -36,7 +36,7 @@ export default function Home() {
           </p>
           <div className="enter enter-4 mt-9 flex flex-wrap gap-3">
             <Link href="/shop?raw=1" className="btn btn-primary">
-              Shop raw foodstuff <ArrowRight size={18} aria-hidden />
+              Shop raw foodstuff <PiArrowRightBold size={18} aria-hidden />
             </Link>
             <Link href="/shop?category=Soup%20kits" className="btn btn-ghost">Shop soup kits</Link>
           </div>
@@ -64,7 +64,7 @@ export default function Home() {
               Raw from the market, <span className="italic text-palm">cleaned and packed.</span>
             </h2>
             <Link href="/shop?raw=1" className="draw inline-flex items-center gap-2 font-semibold">
-              See all {rawItems.length} items <ArrowRight size={18} aria-hidden />
+              See all {rawItems.length} items <PiArrowRightBold size={18} aria-hidden />
             </Link>
           </div>
           <p className="mt-5 max-w-2xl text-muted">
@@ -86,7 +86,7 @@ export default function Home() {
               Soup kits: one box, one pot, <span className="italic text-palm">the right spices.</span>
             </h2>
             <Link href="/shop?category=Soup%20kits" className="draw inline-flex items-center gap-2 font-semibold">
-              See all {kits.length} kits <ArrowRight size={18} aria-hidden />
+              See all {kits.length} kits <PiArrowRightBold size={18} aria-hidden />
             </Link>
           </div>
           <p className="mt-5 max-w-2xl text-muted">
@@ -116,7 +116,7 @@ export default function Home() {
                   </span>
                   <span className="flex items-center gap-3 text-muted sm:text-right">
                     {r.dishes}
-                    <ArrowRight size={20} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                    <PiArrowRightBold size={20} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                   </span>
                 </Link>
               </li>
@@ -131,9 +131,9 @@ export default function Home() {
           <h2 className="max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">How your order gets from the market to you</h2>
           <ol className="mt-14 grid gap-10 md:grid-cols-3">
             {[
-              { icon: ShoppingBag, title: "You order", text: "Pay on the site or send your list on WhatsApp. We confirm prices before anything is bought." },
-              { icon: Package, title: "We source and pack", text: "Our buyers pick from trusted market sellers. Everything is cleaned, vacuum-sealed and photographed for you before it leaves." },
-              { icon: Truck, title: "It ships", text: `Orders leave every ${siteConfig.dispatchDays}. You get a tracking number on WhatsApp the day it goes.` },
+              { icon: PiShoppingBagDuotone, title: "You order", text: "Pay on the site or send your list on WhatsApp. We confirm prices before anything is bought." },
+              { icon: PiPackageDuotone, title: "We source and pack", text: "Our buyers pick from trusted market sellers. Everything is cleaned, vacuum-sealed and photographed for you before it leaves." },
+              { icon: PiTruckDuotone, title: "It ships", text: `Orders leave every ${siteConfig.dispatchDays}. You get a tracking number on WhatsApp the day it goes.` },
             ].map((s, i) => (
               <li key={s.title}>
                 <div className="flex items-center gap-4">
@@ -169,16 +169,16 @@ export default function Home() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2">
           <Link href="/shop?market=nigeria" className="lift group rounded-[2rem] bg-gold p-8 text-ink sm:p-12">
-            <MapPin size={28} aria-hidden />
+            <PiMapPinDuotone size={28} aria-hidden />
             <h2 className="mt-8 text-[clamp(2rem,3.5vw,3rem)] leading-[1]">In Nigeria</h2>
             <p className="mt-4 max-w-md">Everything in the shop, plus frozen periwinkle, smoked catfish, snails and ready-cooked soups sent in ice boxes by overnight cargo.</p>
-            <span className="mt-8 inline-flex items-center gap-2 font-semibold">Shop for Nigeria delivery <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
+            <span className="mt-8 inline-flex items-center gap-2 font-semibold">Shop for Nigeria delivery <PiArrowRightBold size={18} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
           </Link>
           <Link href="/shop?market=diaspora" className="lift group rounded-[2rem] bg-ink p-8 text-cream sm:p-12">
-            <Plane size={28} aria-hidden />
+            <PiAirplaneTiltDuotone size={28} aria-hidden />
             <h2 className="mt-8 text-[clamp(2rem,3.5vw,3rem)] leading-[1]">UK, US and Canada</h2>
             <p className="mt-4 max-w-md text-cream/80">Dry, sealed and labelled goods that clear customs: soup kits, leaves, spices, garri, starch and snacks. No meat, ever.</p>
-            <span className="mt-8 inline-flex items-center gap-2 font-semibold text-gold">Shop what ships abroad <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
+            <span className="mt-8 inline-flex items-center gap-2 font-semibold text-gold">Shop what ships abroad <PiArrowRightBold size={18} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
           </Link>
         </div>
       </section>

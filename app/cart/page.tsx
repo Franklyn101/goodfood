@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Minus, Plus, Trash2, MessageCircle, AlertTriangle } from "lucide-react";
+import { PiMinusBold, PiPlusBold, PiTrashBold, PiWarningDuotone } from "react-icons/pi";
+import { FaWhatsapp } from "react-icons/fa6";
 import { useCart } from "@/components/CartProvider";
 import { getProduct } from "@/lib/products";
 import { formatNaira, whatsappLink } from "@/lib/config";
@@ -54,12 +55,12 @@ export default function CartPage() {
                 <p className="text-sm text-muted">{l.product.size} · {formatNaira(l.product.price)}</p>
               </div>
               <div className="flex items-center rounded-full border border-ink/20">
-                <button className="grid h-11 w-11 place-items-center" aria-label={`One less ${l.product.name}`} onClick={() => setQty(l.slug, l.qty - 1)}><Minus size={16} aria-hidden /></button>
+                <button className="grid h-11 w-11 place-items-center" aria-label={`One less ${l.product.name}`} onClick={() => setQty(l.slug, l.qty - 1)}><PiMinusBold size={16} aria-hidden /></button>
                 <span className="w-8 text-center font-semibold" aria-live="polite">{l.qty}</span>
-                <button className="grid h-11 w-11 place-items-center" aria-label={`One more ${l.product.name}`} onClick={() => setQty(l.slug, l.qty + 1)}><Plus size={16} aria-hidden /></button>
+                <button className="grid h-11 w-11 place-items-center" aria-label={`One more ${l.product.name}`} onClick={() => setQty(l.slug, l.qty + 1)}><PiPlusBold size={16} aria-hidden /></button>
               </div>
               <p className="w-28 text-right font-bold">{formatNaira(l.product.price * l.qty)}</p>
-              <button className="grid h-11 w-11 place-items-center text-muted hover:text-palm" aria-label={`Remove ${l.product.name}`} onClick={() => remove(l.slug)}><Trash2 size={18} aria-hidden /></button>
+              <button className="grid h-11 w-11 place-items-center text-muted hover:text-palm" aria-label={`Remove ${l.product.name}`} onClick={() => remove(l.slug)}><PiTrashBold size={18} aria-hidden /></button>
             </li>
           ))}
         </ul>
@@ -79,7 +80,7 @@ export default function CartPage() {
 
         {blocked.length > 0 && (
           <p className="mt-4 flex gap-2 rounded-xl bg-gold/25 p-4 text-sm" role="alert">
-            <AlertTriangle size={18} className="shrink-0" aria-hidden />
+            <PiWarningDuotone size={18} className="shrink-0" aria-hidden />
             <span>{blocked.map((b) => b.product.name).join(", ")} can only be delivered in Nigeria. Remove {blocked.length === 1 ? "it" : "them"} to ship abroad.</span>
           </p>
         )}
@@ -97,7 +98,7 @@ export default function CartPage() {
           aria-disabled={blocked.length > 0}
           className={`btn mt-6 w-full ${blocked.length ? "pointer-events-none bg-sand text-muted" : "btn-primary"}`}
         >
-          <MessageCircle size={18} aria-hidden /> Send order on WhatsApp
+          <FaWhatsapp size={18} aria-hidden /> Send order on WhatsApp
         </a>
         {/* Next step: add Paystack checkout here for card and bank transfer payments. */}
       </aside>

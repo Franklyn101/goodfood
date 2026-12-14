@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, Check, MapPin, MessageCircle, Plane } from "lucide-react";
+import { PiAirplaneTiltDuotone, PiArrowLeftBold, PiCheckCircleFill, PiMapPinDuotone } from "react-icons/pi";
+import { FaWhatsapp } from "react-icons/fa6";
 import { products, getProduct } from "@/lib/products";
 import { formatNaira, whatsappLink, siteConfig } from "@/lib/config";
 import AddToCartButton from "@/components/AddToCartButton";
@@ -30,7 +31,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
       <Link href="/shop" className="draw inline-flex items-center gap-2 text-sm font-medium">
-        <ArrowLeft size={16} aria-hidden /> Back to the shop
+        <PiArrowLeftBold size={16} aria-hidden /> Back to the shop
       </Link>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -49,7 +50,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <p className={`mt-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${abroad ? "bg-leaf text-cream" : "bg-gold text-ink"}`}>
-            {abroad ? <Plane size={16} aria-hidden /> : <MapPin size={16} aria-hidden />}
+            {abroad ? <PiAirplaneTiltDuotone size={16} aria-hidden /> : <PiMapPinDuotone size={16} aria-hidden />}
             {abroad ? "Ships to Nigeria, UK, US and Canada" : "Nigeria delivery only"}
           </p>
 
@@ -61,7 +62,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               rel="noreferrer"
               className="btn btn-ghost sm:flex-1"
             >
-              <MessageCircle size={18} aria-hidden /> Ask on WhatsApp
+              <FaWhatsapp size={18} aria-hidden /> Ask on WhatsApp
             </a>
           </div>
 
@@ -73,7 +74,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {product.contents.map((c) => (
                   <li key={c} className="flex items-start gap-2 text-sm">
-                    <Check size={16} className="mt-0.5 shrink-0 text-leaf" aria-hidden /> {c}
+                    <PiCheckCircleFill size={16} className="mt-0.5 shrink-0 text-leaf" aria-hidden /> {c}
                   </li>
                 ))}
               </ul>

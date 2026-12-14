@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { PiListBold, PiShoppingBagBold, PiXBold } from "react-icons/pi";
 import { useCart } from "./CartProvider";
 import { siteConfig } from "@/lib/config";
 
@@ -41,14 +41,14 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <Link href="/cart" className="btn relative !min-h-11 bg-ink !px-4 text-sm text-paper hover:bg-palm" aria-label={`Cart, ${count} items`}>
-            <ShoppingBag size={18} aria-hidden />
+            <PiShoppingBagBold size={18} aria-hidden />
             <span className="hidden sm:inline">Cart</span>
             {count > 0 && (
               <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-ink">{count}</span>
             )}
           </Link>
           <button className="grid h-11 w-11 place-items-center md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? <X aria-hidden /> : <Menu aria-hidden />}
+            {open ? <PiXBold aria-hidden /> : <PiListBold aria-hidden />}
           </button>
         </div>
       </div>
