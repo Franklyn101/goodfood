@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
       <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[1]">
-        Food from the South South, <span className="italic text-palm">bought the way your mother would.</span>
+        Food from the South South, <span className="italic text-gold">bought the way your mother would.</span>
       </h1>
       {/* PHOTO SLOT: a market stall photo from one of your vendors goes here */}
       <div className="mt-14 space-y-6 text-lg leading-relaxed">

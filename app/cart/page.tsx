@@ -60,7 +60,7 @@ export default function CartPage() {
                 <button className="grid h-11 w-11 place-items-center" aria-label={`One more ${l.product.name}`} onClick={() => setQty(l.slug, l.qty + 1)}><PiPlusBold size={16} aria-hidden /></button>
               </div>
               <p className="w-28 text-right font-bold">{formatNaira(l.product.price * l.qty)}</p>
-              <button className="grid h-11 w-11 place-items-center text-muted hover:text-palm" aria-label={`Remove ${l.product.name}`} onClick={() => remove(l.slug)}><PiTrashBold size={18} aria-hidden /></button>
+              <button className="grid h-11 w-11 place-items-center text-muted hover:text-error" aria-label={`Remove ${l.product.name}`} onClick={() => remove(l.slug)}><PiTrashBold size={18} aria-hidden /></button>
             </li>
           ))}
         </ul>
@@ -79,7 +79,7 @@ export default function CartPage() {
         </select>
 
         {blocked.length > 0 && (
-          <p className="mt-4 flex gap-2 rounded-xl bg-gold/25 p-4 text-sm" role="alert">
+          <p className="mt-4 flex gap-2 rounded-xl bg-gold/15 p-4 text-sm" role="alert">
             <PiWarningDuotone size={18} className="shrink-0" aria-hidden />
             <span>{blocked.map((b) => b.product.name).join(", ")} can only be delivered in Nigeria. Remove {blocked.length === 1 ? "it" : "them"} to ship abroad.</span>
           </p>

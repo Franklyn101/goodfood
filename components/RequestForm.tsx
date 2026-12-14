@@ -57,7 +57,7 @@ export default function RequestForm({ compact = false }: { compact?: boolean }) 
           aria-describedby={error ? "req-error" : undefined}
           className={`${field} py-3`}
         />
-        {error && <p id="req-error" className="mt-2 text-sm font-medium text-palm">{error}</p>}
+        {error && <p id="req-error" className="mt-2 text-sm font-medium text-error">{error}</p>}
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

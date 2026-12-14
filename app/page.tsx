@@ -27,9 +27,9 @@ export default function Home() {
       {/* HERO */}
       <section className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="enter text-sm font-semibold uppercase tracking-[0.2em] text-palm">South South Nigerian foodstuff</p>
+          <p className="enter text-sm font-semibold uppercase tracking-[0.2em] text-gold">South South Nigerian foodstuff</p>
           <h1 className="enter enter-2 mt-5 text-[clamp(2.75rem,6.5vw,5.75rem)] font-medium leading-[0.95]">
-            The South South market, <span className="italic text-leaf">delivered to your door.</span>
+            The South South market, <span className="italic text-gold">delivered to your door.</span>
           </h1>
           <p className="enter enter-3 mt-6 max-w-xl text-lg text-muted">
             Garri, plantain, palm oil, crayfish, snails and ready-to-cook soup kits, bought in Calabar, Warri, Benin and Yenagoa and sent to Lagos, Abuja, the UK, US and Canada. Soup kits from {formatNaira(cheapestKit)}.
@@ -61,7 +61,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">
-              Raw from the market, <span className="italic text-palm">cleaned and packed.</span>
+              Raw from the market, <span className="italic text-gold">cleaned and packed.</span>
             </h2>
             <Link href="/shop?raw=1" className="draw inline-flex items-center gap-2 font-semibold">
               See all {rawItems.length} items <PiArrowRightBold size={18} aria-hidden />
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">
-              Soup kits: one box, one pot, <span className="italic text-palm">the right spices.</span>
+              Soup kits: one box, one pot, <span className="italic text-gold">the right spices.</span>
             </h2>
             <Link href="/shop?category=Soup%20kits" className="draw inline-flex items-center gap-2 font-semibold">
               See all {kits.length} kits <PiArrowRightBold size={18} aria-hidden />
@@ -138,7 +138,7 @@ export default function Home() {
               <li key={s.title}>
                 <div className="flex items-center gap-4">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-cream text-leaf"><s.icon size={22} aria-hidden /></span>
-                  <span className="font-display text-5xl text-gold">0{i + 1}</span>
+                  <span className="font-display text-5xl text-gold-light">0{i + 1}</span>
                 </div>
                 <h3 className="mt-6 text-2xl">{s.title}</h3>
                 <p className="mt-2 text-cream/80">{s.text}</p>
@@ -153,7 +153,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">
-              Can&apos;t find it? <span className="italic text-palm">Tell us what you need.</span>
+              Can&apos;t find it? <span className="italic text-gold">Tell us what you need.</span>
             </h2>
             <p className="mt-5 max-w-md text-muted">
               Fresh bitter leaf, a particular fish, a special spice for a family recipe. If it is sold in a South South market, our buyers can find it. Send your request and we reply with a price.
@@ -168,7 +168,7 @@ export default function Home() {
       {/* DELIVERY SPLIT */}
       <section className="py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2">
-          <Link href="/shop?market=nigeria" className="lift group rounded-[2rem] bg-gold p-8 text-ink sm:p-12">
+          <Link href="/shop?market=nigeria" className="lift group rounded-[2rem] bg-gold p-8 text-cream sm:p-12">
             <PiMapPinDuotone size={28} aria-hidden />
             <h2 className="mt-8 text-[clamp(2rem,3.5vw,3rem)] leading-[1]">In Nigeria</h2>
             <p className="mt-4 max-w-md">Everything in the shop, plus frozen periwinkle, smoked catfish, snails and ready-cooked soups sent in ice boxes by overnight cargo.</p>
@@ -178,7 +178,7 @@ export default function Home() {
             <PiAirplaneTiltDuotone size={28} aria-hidden />
             <h2 className="mt-8 text-[clamp(2rem,3.5vw,3rem)] leading-[1]">UK, US and Canada</h2>
             <p className="mt-4 max-w-md text-cream/80">Dry, sealed and labelled goods that clear customs: soup kits, leaves, spices, garri, starch and snacks. No meat, ever.</p>
-            <span className="mt-8 inline-flex items-center gap-2 font-semibold text-gold">Shop what ships abroad <PiArrowRightBold size={18} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
+            <span className="mt-8 inline-flex items-center gap-2 font-semibold text-gold-light">Shop what ships abroad <PiArrowRightBold size={18} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
           </Link>
         </div>
       </section>

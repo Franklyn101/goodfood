@@ -4,9 +4,9 @@ import { Product } from "@/lib/products";
 // Tints per region so the type tiles still read as a set before real photos arrive.
 const tints: Record<string, string> = {
   "Calabar & Akwa Ibom": "bg-leaf text-cream",
-  Delta: "bg-palm text-cream",
+  Delta: "bg-gold text-cream",
   Edo: "bg-ink text-cream",
-  "Rivers & Bayelsa": "bg-gold text-ink",
+  "Rivers & Bayelsa": "bg-leaf-dark text-cream",
   "All regions": "bg-sand text-ink",
 };
 

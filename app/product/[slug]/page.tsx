@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="flex flex-col">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-palm">{product.region}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">{product.region}</p>
           <h1 className="mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">{product.name}</h1>
           <p className="mt-4 text-lg text-muted">{product.short}</p>
 
@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="text-muted">{product.size}</p>
           </div>
 
-          <p className={`mt-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${abroad ? "bg-leaf text-cream" : "bg-gold text-ink"}`}>
+          <p className={`mt-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${abroad ? "bg-leaf text-cream" : "bg-gold text-cream"}`}>
             {abroad ? <PiAirplaneTiltDuotone size={16} aria-hidden /> : <PiMapPinDuotone size={16} aria-hidden />}
             {abroad ? "Ships to Nigeria, UK, US and Canada" : "Nigeria delivery only"}
           </p>

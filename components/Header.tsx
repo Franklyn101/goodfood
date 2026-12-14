@@ -28,7 +28,7 @@ export default function Header() {
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <Link href="/" className="font-display text-[1.7rem] font-semibold leading-none" aria-label="GoodFood home">
-          Good<span className="italic text-palm">food</span>
+          Good<span className="italic text-leaf">food</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
@@ -44,7 +44,7 @@ export default function Header() {
             <PiShoppingBagBold size={18} aria-hidden />
             <span className="hidden sm:inline">Cart</span>
             {count > 0 && (
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-ink">{count}</span>
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold-light px-1 text-[11px] font-bold text-ink">{count}</span>
             )}
           </Link>
           <button className="grid h-11 w-11 place-items-center md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>

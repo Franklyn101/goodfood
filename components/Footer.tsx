@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8">
         <p className="font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-[0.9]">
           From the creeks<br />
-          <span className="italic text-gold">to your kitchen.</span>
+          <span className="italic text-gold-light">to your kitchen.</span>
         </p>
         <div className="mt-14 grid gap-10 border-t border-cream/15 pt-10 sm:grid-cols-3">
           <div>
