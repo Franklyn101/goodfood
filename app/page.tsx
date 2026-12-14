@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { PiAirplaneTiltDuotone, PiArrowRightBold, PiMapPinDuotone, PiPackageDuotone, PiShoppingBagDuotone, PiTruckDuotone } from "react-icons/pi";
 import { products } from "@/lib/products";
-import { siteConfig, formatNaira } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import ProductCard from "@/components/ProductCard";
 import ProductImage from "@/components/ProductImage";
 import RequestForm from "@/components/RequestForm";
 import Image from "next/image";
 
 const kits = products.filter((p) => p.category === "Soup kits");
-const cheapestKit = Math.min(...kits.map((k) => k.price));
 const rawItems = products.filter((p) => p.raw);
 const heroPhotos = ["palm-oil", "unripe-plantain", "smoked-catfish", "urhobo-starch"]
   .map((slug) => products.find((p) => p.slug === slug))
@@ -31,7 +30,7 @@ export default function Home() {
             The South South market, <span className="italic text-gold">delivered to your door.</span>
           </h1>
           <p className="enter enter-3 mt-6 max-w-xl text-lg text-muted">
-            Garri, plantain, palm oil, crayfish, snails and ready-to-cook soup kits, bought in Calabar, Warri, Benin and Yenagoa and sent to Lagos, Abuja, the UK, US and Canada. Soup kits from {formatNaira(cheapestKit)}.
+            Garri, plantain, palm oil, crayfish, snails and ready-to-cook soup kits, bought in Calabar, Warri, Benin and Yenagoa and sent to Lagos, Abuja, the UK, US and Canada.
           </p>
           <div className="enter enter-4 mt-9 flex flex-wrap gap-3">
             <Link href="/shop?raw=1" className="btn btn-primary">
