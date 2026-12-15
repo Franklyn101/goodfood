@@ -9,7 +9,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const abroad = product.availability === "diaspora";
   return (
     <article className="lift flex flex-col overflow-hidden rounded-2xl border border-sand bg-paper">
-      <Link href={`/product/${product.slug}`} className="zoom-frame relative block aspect-[4/5]">
+      <Link href={`/product/${product.slug}`} className="zoom-frame relative block aspect-[4/3] sm:aspect-[4/5]">
         <ProductImage product={product} />
       </Link>
       <div className="flex flex-1 flex-col p-4">

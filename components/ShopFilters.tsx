@@ -70,7 +70,7 @@ export default function ShopFilters({ initialCategory, initialRegion, initialMar
           <button className="btn btn-ghost mt-6" onClick={() => { setCategory("all"); setRegion("all"); setMarket("all"); }}>Clear filters</button>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {list.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}

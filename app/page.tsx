@@ -68,7 +68,7 @@ export default function Home() {
           <p className="mt-5 max-w-2xl text-muted">
             Kpokpo garri, plantain, palm oil, crayfish, smoked fish, snails and periwinkle. Fresh and frozen items go out in ice boxes within Nigeria; dry goods ship abroad too.
           </p>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {rawItems.slice(0, 8).map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
@@ -90,7 +90,7 @@ export default function Home() {
           <p className="mt-5 max-w-2xl text-muted">
             Beletete and oburunbebe stick are hard to find in London. Each kit has every dry ingredient for one big pot and a recipe card. You add the fish or meat.
           </p>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {kits.slice(0, 4).map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
